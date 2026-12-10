@@ -17,6 +17,7 @@
     --amber-2:#ffd479;
     --green:#28c76f;
     --shadow:0 18px 40px rgba(0,0,0,.55);
+    --peek:8px;            /* how many px stay visible when hidden */
   }
 
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -32,10 +33,15 @@
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding:38px 20px 130px; /* bottom room for the floating switch */
+    padding:38px 20px 60px;
   }
 
-  /* ---------- HUB HEADER ---------- */
+  /* ============================================================
+     HUB VIEW
+     ============================================================ */
+  #hubView{width:100%;display:flex;flex-direction:column;align-items:center;}
+  #hubView[hidden]{display:none !important;}
+
   header{
     text-align:center;
     margin-bottom:38px;
@@ -85,7 +91,7 @@
     letter-spacing:1.2px;
   }
 
-  /* ---------- DEPOT ROW (HORIZONTAL) ---------- */
+  /* ---------- DEPOT ROW ---------- */
   .depot-row{
     width:100%;
     max-width:1280px;
@@ -115,7 +121,6 @@
     transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     -webkit-tap-highlight-color:transparent;
   }
-
   .depot-card::before{
     content:"";
     position:absolute; top:0; left:0; right:0; height:4px;
@@ -123,7 +128,6 @@
     opacity:.55;
     transition:opacity .18s ease;
   }
-
   .depot-card:hover,
   .depot-card:focus-visible{
     transform:translateY(-7px);
@@ -133,7 +137,6 @@
   }
   .depot-card:hover::before,
   .depot-card:focus-visible::before{opacity:1;}
-
   .depot-card:active{transform:translateY(-2px) scale(.985);}
 
   .depot-card.primary{
@@ -153,40 +156,22 @@
   }
   .card-icon svg{width:28px;height:28px;}
 
-  .card-name{
-    font-size:1.02rem;
-    font-weight:800;
-    letter-spacing:1.6px;
-  }
-
+  .card-name{font-size:1.02rem;font-weight:800;letter-spacing:1.6px;}
   .card-sub{
-    margin-top:6px;
-    font-size:.7rem;
-    letter-spacing:1.4px;
-    text-transform:uppercase;
-    color:var(--muted);
-    min-height:14px;
+    margin-top:6px;font-size:.7rem;letter-spacing:1.4px;
+    text-transform:uppercase;color:var(--muted);min-height:14px;
   }
-
   .card-action{
     margin-top:16px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    font-size:.72rem;
-    font-weight:800;
-    letter-spacing:1.6px;
-    padding:9px 14px;
-    border-radius:10px;
-    color:#1a1205;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-size:.72rem;font-weight:800;letter-spacing:1.6px;
+    padding:9px 14px;border-radius:10px;color:#1a1205;
     background:linear-gradient(180deg,var(--amber-2),var(--amber));
     box-shadow:0 6px 16px rgba(245,166,35,.28);
     transition:filter .18s ease;
   }
   .depot-card:hover .card-action{filter:brightness(1.08);}
 
-  /* small "open in new tab" button in the card corner */
   .card-pop{
     position:absolute; top:10px; right:10px;
     width:30px;height:30px;border-radius:9px;
@@ -205,20 +190,14 @@
     background:rgba(245,166,35,.1);
   }
 
-  /* "coming soon" placeholder */
   .depot-card.placeholder{
     border-style:dashed;
     border-color:rgba(137,162,182,.35);
     background:rgba(255,255,255,.015);
-    box-shadow:none;
-    cursor:default;
+    box-shadow:none;cursor:default;
   }
   .depot-card.placeholder::before{opacity:.15;}
-  .depot-card.placeholder:hover{
-    transform:none;
-    box-shadow:none;
-    border-color:rgba(137,162,182,.35);
-  }
+  .depot-card.placeholder:hover{transform:none;box-shadow:none;border-color:rgba(137,162,182,.35);}
   .depot-card.placeholder .card-icon{
     background:rgba(137,162,182,.08);
     border-color:rgba(137,162,182,.28);
@@ -227,27 +206,12 @@
   .depot-card.placeholder .card-name{color:var(--muted);font-size:.86rem;}
 
   /* ---------- TOOLBAR ---------- */
-  .toolbar{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    justify-content:center;
-    margin-bottom:34px;
-  }
-
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:34px;}
   .btn-ghost{
-    font:inherit;
-    font-size:.76rem;
-    font-weight:700;
-    letter-spacing:1.4px;
-    text-transform:uppercase;
-    color:var(--muted);
-    background:transparent;
-    border:1px solid var(--line);
-    padding:11px 20px;
-    border-radius:11px;
-    cursor:pointer;
-    transition:.18s ease;
+    font:inherit;font-size:.76rem;font-weight:700;letter-spacing:1.4px;
+    text-transform:uppercase;color:var(--muted);background:transparent;
+    border:1px solid var(--line);padding:11px 20px;border-radius:11px;
+    cursor:pointer;transition:.18s ease;
   }
   .btn-ghost:hover{
     color:var(--amber);
@@ -255,20 +219,14 @@
     background:rgba(245,166,35,.06);
   }
 
-  /* ---------- FOOTER ---------- */
   footer{
-    margin-top:auto;
-    text-align:center;
-    font-size:.74rem;
-    line-height:1.9;
-    color:var(--muted);
-    max-width:820px;
+    margin-top:auto;text-align:center;font-size:.74rem;line-height:1.9;
+    color:var(--muted);max-width:820px;
   }
   footer strong{color:var(--amber);font-weight:700;}
   .live-key{
-    display:inline-flex;align-items:center;gap:7px;
-    margin-bottom:10px;font-size:.7rem;letter-spacing:1.6px;
-    text-transform:uppercase;color:var(--green);
+    display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;
+    font-size:.7rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--green);
   }
   .live-key .dot{
     width:7px;height:7px;border-radius:50%;
@@ -276,11 +234,8 @@
   }
 
   /* ============================================================
-     CAMP VIEW (embedded depot)
+     CAMP VIEW — auto-hiding chrome
      ============================================================ */
-  #hubView[hidden],
-  #campView[hidden]{display:none !important;}
-
   #campView{
     position:fixed;
     inset:0;
@@ -288,68 +243,91 @@
     display:flex;
     flex-direction:column;
     background:var(--bg);
-    padding-bottom:92px; /* space for the floating switch */
   }
+  #campView[hidden]{display:none !important;}
 
+  /* --- top bar (auto-hide) --- */
   .camp-bar{
+    position:absolute;
+    top:0; left:0; right:0;
+    z-index:70;
     display:flex;
     align-items:center;
     gap:12px;
     flex-wrap:wrap;
     padding:10px 16px;
-    background:linear-gradient(180deg,#0f1b26,#0b141d);
+    background:linear-gradient(180deg, rgba(15,27,38,.97), rgba(11,20,29,.94));
     border-bottom:1px solid var(--line);
-    flex:0 0 auto;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 8px 24px rgba(0,0,0,.45);
+    transform:translateY(0);
+    transition:transform .28s cubic-bezier(.4,0,.2,1), opacity .28s ease;
+    will-change:transform;
+  }
+  .camp-bar.is-hidden{
+    transform:translateY(calc(-100% + var(--peek)));
+    opacity:.85;
+  }
+  /* the "peek" grab handle that reveals the bar on hover */
+  .camp-bar::after{
+    content:"";
+    position:absolute;
+    left:50%; bottom:-14px;
+    transform:translateX(-50%);
+    width:80px; height:14px;
+    border-radius:0 0 10px 10px;
+    background:linear-gradient(180deg, rgba(15,27,38,.95), rgba(15,27,38,.6));
+    border:1px solid var(--line);
+    border-top:none;
+    box-shadow:0 4px 12px rgba(0,0,0,.4);
+    opacity:0;
+    transition:opacity .2s ease;
+    pointer-events:auto;
+  }
+  .camp-bar.is-hidden::after{opacity:1;}
+  .camp-bar.is-hidden:hover,
+  .camp-bar.is-hidden:focus-within{
+    transform:translateY(0);
+    opacity:1;
+  }
+  .camp-bar.is-hidden:hover::after,
+  .camp-bar.is-hidden:focus-within::after{opacity:0;}
+
+  /* a small hover strip that triggers the bar to show */
+  .bar-hotzone{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:18px;
+    z-index:69;
+    pointer-events:auto;
   }
 
   .back-btn{
-    font:inherit;
-    font-size:.7rem;
-    font-weight:800;
-    letter-spacing:1.6px;
-    padding:9px 14px;
-    border-radius:10px;
-    cursor:pointer;
-    color:var(--amber);
-    background:rgba(245,166,35,.08);
-    border:1px solid rgba(245,166,35,.4);
-    transition:.16s ease;
+    font:inherit;font-size:.7rem;font-weight:800;letter-spacing:1.6px;
+    padding:9px 14px;border-radius:10px;cursor:pointer;
+    color:var(--amber);background:rgba(245,166,35,.08);
+    border:1px solid rgba(245,166,35,.4);transition:.16s ease;
   }
   .back-btn:hover{background:rgba(245,166,35,.18);}
 
   .camp-title{
-    font-size:.84rem;
-    font-weight:800;
-    letter-spacing:1.8px;
-    color:var(--text);
-    white-space:nowrap;
+    font-size:.84rem;font-weight:800;letter-spacing:1.8px;
+    color:var(--text);white-space:nowrap;
   }
   .camp-title span{color:var(--muted);font-weight:600;letter-spacing:1.2px;}
 
   .pills{
-    display:flex;
-    gap:7px;
-    margin-left:auto;
-    overflow-x:auto;
-    max-width:100%;
-    padding:2px;
-    scrollbar-width:none;
+    display:flex;gap:7px;margin-left:auto;overflow-x:auto;
+    max-width:100%;padding:2px;scrollbar-width:none;
   }
   .pills::-webkit-scrollbar{display:none;}
 
   .pill{
-    font:inherit;
-    font-size:.66rem;
-    font-weight:800;
-    letter-spacing:1.2px;
-    padding:8px 12px;
-    border-radius:9px;
-    cursor:pointer;
-    white-space:nowrap;
-    color:var(--muted);
-    background:rgba(255,255,255,.03);
-    border:1px solid var(--line);
-    transition:.16s ease;
+    font:inherit;font-size:.66rem;font-weight:800;letter-spacing:1.2px;
+    padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;
+    color:var(--muted);background:rgba(255,255,255,.03);
+    border:1px solid var(--line);transition:.16s ease;
   }
   .pill:hover{color:var(--amber-2);border-color:rgba(245,166,35,.45);}
   .pill.active{
@@ -360,83 +338,57 @@
   }
 
   .icon-btn{
-    width:36px;height:36px;
-    border-radius:10px;
-    display:grid;place-items:center;
-    font:inherit;font-size:.95rem;
-    cursor:pointer;
-    color:var(--muted);
-    background:rgba(255,255,255,.04);
-    border:1px solid var(--line);
-    transition:.16s ease;
-    flex:0 0 auto;
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    font:inherit;font-size:.95rem;cursor:pointer;color:var(--muted);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    transition:.16s ease;flex:0 0 auto;
   }
   .icon-btn:hover{
-    color:var(--amber);
-    border-color:rgba(245,166,35,.5);
+    color:var(--amber);border-color:rgba(245,166,35,.5);
     background:rgba(245,166,35,.08);
   }
 
   .pop-btn{
-    font:inherit;
-    font-size:.68rem;
-    font-weight:800;
-    letter-spacing:1.4px;
-    padding:9px 13px;
-    border-radius:10px;
-    cursor:pointer;
-    color:var(--muted);
-    background:rgba(255,255,255,.04);
-    border:1px solid var(--line);
-    transition:.16s ease;
-    white-space:nowrap;
-    flex:0 0 auto;
+    font:inherit;font-size:.68rem;font-weight:800;letter-spacing:1.4px;
+    padding:9px 13px;border-radius:10px;cursor:pointer;color:var(--muted);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    transition:.16s ease;white-space:nowrap;flex:0 0 auto;
   }
   .pop-btn:hover{
-    color:var(--amber);
-    border-color:rgba(245,166,35,.5);
+    color:var(--amber);border-color:rgba(245,166,35,.5);
     background:rgba(245,166,35,.08);
   }
 
-  .camp-note{
+  /* a small "pinned" toggle to keep bars on screen */
+  .pin-btn{
+    font:inherit;font-size:.66rem;font-weight:800;letter-spacing:1.2px;
+    padding:8px 11px;border-radius:9px;cursor:pointer;
+    color:var(--muted);background:rgba(255,255,255,.03);
+    border:1px solid var(--line);transition:.16s ease;white-space:nowrap;
     flex:0 0 auto;
-    padding:7px 16px;
-    font-size:.68rem;
-    letter-spacing:.5px;
-    color:var(--muted);
-    background:rgba(245,166,35,.05);
-    border-bottom:1px solid rgba(245,166,35,.12);
+  }
+  .pin-btn:hover{color:var(--amber);border-color:rgba(245,166,35,.5);}
+  .pin-btn[aria-pressed="true"]{
+    color:#1a1205;
+    background:linear-gradient(180deg,var(--amber-2),var(--amber));
+    border-color:transparent;
   }
 
+  /* --- frame area fills ALL space, under the bars --- */
   .frame-wrap{
-    position:relative;
-    flex:1 1 auto;
-    min-height:0;
+    position:absolute;
+    inset:0;
     background:#0a121a;
   }
-
   #campFrame{
-    width:100%;
-    height:100%;
-    border:0;
-    display:block;
-    background:#ffffff;
+    width:100%;height:100%;border:0;display:block;background:#ffffff;
   }
 
   .frame-loading{
-    position:absolute;
-    inset:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    background:var(--bg-2);
-    color:var(--muted);
-    font-size:.78rem;
-    letter-spacing:1.6px;
-    text-transform:uppercase;
-    z-index:2;
-    transition:opacity .3s ease;
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    gap:12px;background:var(--bg-2);color:var(--muted);
+    font-size:.78rem;letter-spacing:1.6px;text-transform:uppercase;
+    z-index:2;transition:opacity .3s ease;
   }
   .frame-loading.done{opacity:0;pointer-events:none;}
 
@@ -449,13 +401,12 @@
   @keyframes spin{to{transform:rotate(360deg);}}
 
   /* ============================================================
-     THE HUB ⇄ CAMP SWITCH (always visible, floating)
+     FLOATING HUB ⇄ CAMP SWITCH (auto-hide)
      ============================================================ */
   .mode-switch{
     position:fixed;
     bottom:22px;
     left:50%;
-    transform:translateX(-50%);
     z-index:120;
     display:flex;
     align-items:center;
@@ -467,38 +418,41 @@
     box-shadow:0 16px 40px rgba(0,0,0,.6), 0 0 0 1px rgba(245,166,35,.08);
     backdrop-filter:blur(14px);
     -webkit-backdrop-filter:blur(14px);
+    transform:translate(-50%, 0);
+    transition:transform .3s cubic-bezier(.4,0,.2,1), opacity .3s ease;
+    will-change:transform;
+  }
+  .mode-switch.is-hidden{
+    transform:translate(-50%, calc(100% - var(--peek)));
+    opacity:.55;
+  }
+  .mode-switch.is-hidden:hover,
+  .mode-switch.is-hidden:focus-within{
+    transform:translate(-50%, 0);
+    opacity:1;
+  }
+  /* bottom hover strip that re-shows the switch */
+  .switch-hotzone{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    height:22px;
+    z-index:119;
+    pointer-events:auto;
   }
 
   .ms-label{
-    font-size:.68rem;
-    font-weight:800;
-    letter-spacing:1.8px;
-    color:var(--muted);
-    cursor:pointer;
-    user-select:none;
-    transition:color .18s ease;
+    font-size:.68rem;font-weight:800;letter-spacing:1.8px;
+    color:var(--muted);cursor:pointer;user-select:none;transition:color .18s ease;
   }
   .ms-label.active{color:var(--amber);}
 
   .toggle{
-    position:relative;
-    width:64px;
-    height:32px;
-    border-radius:999px;
-    border:1px solid var(--line);
-    background:#0a121a;
-    cursor:pointer;
-    padding:0;
-    transition:.22s ease;
-    flex:0 0 auto;
+    position:relative;width:64px;height:32px;border-radius:999px;
+    border:1px solid var(--line);background:#0a121a;cursor:pointer;
+    padding:0;transition:.22s ease;flex:0 0 auto;
   }
   .toggle .knob{
-    position:absolute;
-    top:3px;
-    left:3px;
-    width:24px;
-    height:24px;
-    border-radius:50%;
+    position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
     background:linear-gradient(180deg,#9db4c6,#6c8399);
     box-shadow:0 2px 6px rgba(0,0,0,.5);
     transition:left .25s cubic-bezier(.4,1.4,.5,1), background .25s ease, box-shadow .25s ease;
@@ -513,35 +467,36 @@
     box-shadow:0 0 14px rgba(245,166,35,.7);
   }
   .toggle:focus-visible{
-    outline:2px solid rgba(245,166,35,.7);
-    outline-offset:3px;
+    outline:2px solid rgba(245,166,35,.7);outline-offset:3px;
   }
 
   .ms-camp{
-    font-size:.66rem;
-    font-weight:800;
-    letter-spacing:1.6px;
-    padding:5px 10px;
-    border-radius:999px;
-    color:var(--muted);
-    background:rgba(255,255,255,.04);
-    border:1px solid var(--line);
-    max-width:120px;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
+    font-size:.66rem;font-weight:800;letter-spacing:1.6px;
+    padding:5px 10px;border-radius:999px;color:var(--muted);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
   .ms-camp.lit{
-    color:var(--amber);
-    border-color:rgba(245,166,35,.5);
+    color:var(--amber);border-color:rgba(245,166,35,.5);
     background:rgba(245,166,35,.1);
+  }
+
+  /* a subtle indicator dot on the hidden switch to hint it exists */
+  .mode-switch.is-hidden::before{
+    content:"";
+    position:absolute;
+    top:-3px; left:50%;
+    transform:translateX(-50%);
+    width:36px;height:3px;border-radius:3px;
+    background:linear-gradient(90deg, transparent, var(--amber), transparent);
+    opacity:.7;
   }
 
   /* ---------- TOAST ---------- */
   #toast{
     position:fixed;
     left:50%;
-    bottom:96px;          /* clears the floating switch */
+    bottom:110px;
     transform:translate(-50%, 26px);
     background:var(--panel-2);
     border:1px solid rgba(245,166,35,.5);
@@ -551,17 +506,15 @@
     padding:12px 22px;
     border-radius:12px;
     box-shadow:var(--shadow);
-    opacity:0;
-    pointer-events:none;
-    transition:.25s ease;
-    z-index:200;
-    max-width:90vw;
-    text-align:center;
+    opacity:0;pointer-events:none;
+    transition:.25s ease;z-index:200;
+    max-width:90vw;text-align:center;
   }
   #toast.show{opacity:1;transform:translate(-50%,0);}
 
+  /* mobile tweaks */
   @media (max-width:640px){
-    body{padding:26px 14px 130px;}
+    body{padding:26px 14px 60px;}
     .depot-card{flex:1 1 140px;min-width:140px;padding:20px 12px 16px;}
     .card-icon{width:44px;height:44px;margin-bottom:11px;}
     .card-icon svg{width:24px;height:24px;}
@@ -569,6 +522,7 @@
     .camp-title{font-size:.74rem;}
     .mode-switch{gap:9px;padding:9px 14px;}
     .ms-camp{max-width:84px;}
+    .pills{max-width:160px;}
   }
 </style>
 </head>
@@ -602,16 +556,19 @@
 
 <!-- ================= CAMP VIEW ================= -->
 <section id="campView" hidden aria-label="Camp view">
-  <div class="camp-bar">
+  <!-- hot strip that re-reveals the top bar when hidden -->
+  <div class="bar-hotzone" id="barHotzone"></div>
+
+  <div class="camp-bar" id="campBar">
     <button class="back-btn" id="backBtn" type="button" title="Back to camp hub">← HUB</button>
     <div class="camp-title" id="campTitle">—</div>
     <div class="pills" id="campPills" aria-label="Switch camp"></div>
     <button class="icon-btn" id="frameReload" type="button" title="Reload this camp">⟳</button>
     <button class="pop-btn" id="popOutBtn" type="button" title="Open this camp in a new tab">↗ New Tab</button>
+    <button class="pin-btn" id="pinBtn" type="button"
+            aria-pressed="false" title="Pin bars so they stay visible">📌 Pin</button>
   </div>
-  <div class="camp-note">
-    Tip: if the camp page stays blank, the site blocks embedding — use “↗ New Tab”.
-  </div>
+
   <div class="frame-wrap">
     <div class="frame-loading" id="frameLoading">
       <span class="spinner"></span> Connecting to camp…
@@ -621,8 +578,11 @@
   </div>
 </section>
 
+<!-- hot strip that re-reveals the bottom switch when hidden -->
+<div class="switch-hotzone" id="switchHotzone"></div>
+
 <!-- ================= FLOATING HUB ⇄ CAMP SWITCH ================= -->
-<div class="mode-switch" role="group" aria-label="View mode switch">
+<div class="mode-switch" id="modeSwitch" role="group" aria-label="View mode switch">
   <span class="ms-label" id="labelHub">HUB</span>
   <button class="toggle" id="modeToggle" type="button"
           role="switch" aria-checked="false"
@@ -638,9 +598,6 @@
 <script>
 /* ============================================================
    1. DEPOT CONFIGURATION
-   ------------------------------------------------------------
-   Add a new camp later by copying one line.
-   Order here = order of the buttons on screen and the pills.
    ============================================================ */
 const DEPOTS = [
   { name:'TONGPING', url:'https://piwangs.github.io/gas-stores/', sub:'Main Depot', primary:true },
@@ -654,9 +611,10 @@ const DEPOTS = [
 
 const CACHE_BUST = true;
 const PRIMARY = DEPOTS.find(d => d.primary) || DEPOTS[0];
+const HIDE_DELAY = 2500;   // ms of inactivity before bars auto-hide
 
 /* ============================================================
-   2. DOM REFERENCES
+   2. DOM
    ============================================================ */
 const els = {
   hubView:      document.getElementById('hubView'),
@@ -670,16 +628,21 @@ const els = {
   backBtn:      document.getElementById('backBtn'),
   popOutBtn:    document.getElementById('popOutBtn'),
   modeToggle:   document.getElementById('modeToggle'),
+  modeSwitch:   document.getElementById('modeSwitch'),
   msCamp:       document.getElementById('msCamp'),
   labelHub:     document.getElementById('labelHub'),
   labelCamp:    document.getElementById('labelCamp'),
   refreshBtn:   document.getElementById('refreshBtn'),
   reloadBtn:    document.getElementById('reloadBtn'),
-  toast:        document.getElementById('toast')
+  toast:        document.getElementById('toast'),
+  campBar:      document.getElementById('campBar'),
+  barHotzone:   document.getElementById('barHotzone'),
+  switchHotzone:document.getElementById('switchHotzone'),
+  pinBtn:       document.getElementById('pinBtn')
 };
 
 /* ============================================================
-   3. SMALL HELPERS
+   3. HELPERS
    ============================================================ */
 const gasIcon = `
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
@@ -709,17 +672,83 @@ function toast(msg){
 }
 
 /* ============================================================
-   4. STATE + MODE SWITCH LOGIC
+   4. STATE
    ============================================================ */
 const state = {
-  mode:    'hub',      // 'hub' | 'camp'
-  current: null,       // depot object currently selected
-  loaded:  null        // depot name currently loaded in the iframe
+  mode:    'hub',
+  current: null,
+  loaded:  null,
+  pinned:  false
 };
 
 let loadTimer;
+let hideTimer;
 
-/** Load (or reload) a depot inside the embedded frame. */
+/* ============================================================
+   5. AUTO-HIDE CHROME LOGIC
+   ============================================================ */
+function chromeVisible(){
+  return !els.campBar.classList.contains('is-hidden');
+}
+
+function showChrome(){
+  if(state.pinned) return;
+  els.campBar.classList.remove('is-hidden');
+  els.modeSwitch.classList.remove('is-hidden');
+  scheduleHide();
+}
+
+function hideChrome(){
+  if(state.pinned) return;
+  els.campBar.classList.add('is-hidden');
+  els.modeSwitch.classList.add('is-hidden');
+}
+
+function scheduleHide(){
+  if(state.pinned) return;
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hideChrome, HIDE_DELAY);
+}
+
+/* activity detectors — any interaction resets the hide timer */
+['mousemove','mousedown','keydown','touchstart','wheel','scroll'].forEach(evt => {
+  window.addEventListener(evt, () => {
+    if(state.mode === 'camp') showChrome();
+  }, { passive:true });
+});
+
+/* hovering the top/bottom hot strips reveals the bars */
+els.barHotzone.addEventListener('mouseenter', showChrome);
+els.switchHotzone.addEventListener('mouseenter', showChrome);
+
+/* hovering the bars themselves keeps them open */
+[els.campBar, els.modeSwitch].forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    clearTimeout(hideTimer);
+    el.classList.remove('is-hidden');
+  });
+  el.addEventListener('mouseleave', scheduleHide);
+});
+
+/* pin button keeps bars on screen permanently */
+els.pinBtn.addEventListener('click', () => {
+  state.pinned = !state.pinned;
+  els.pinBtn.setAttribute('aria-pressed', String(state.pinned));
+  els.pinBtn.textContent = state.pinned ? '📌 Pinned' : '📌 Pin';
+  if(state.pinned){
+    clearTimeout(hideTimer);
+    els.campBar.classList.remove('is-hidden');
+    els.modeSwitch.classList.remove('is-hidden');
+    toast('Bars pinned — stay visible');
+  } else {
+    toast('Bars unpinned — auto-hide on');
+    scheduleHide();
+  }
+});
+
+/* ============================================================
+   6. MODE + FRAME
+   ============================================================ */
 function loadFrame(depot, force = false){
   if(!force && state.loaded === depot.name) return;
   state.loaded = depot.name;
@@ -727,11 +756,9 @@ function loadFrame(depot, force = false){
   els.campFrame.src = depotUrl(depot);
 
   clearTimeout(loadTimer);
-  // safety net: never leave the loading veil up forever
   loadTimer = setTimeout(() => els.frameLoading.classList.add('done'), 9000);
 }
 
-/** Show hub or camp view and sync the floating switch. */
 function setMode(mode){
   state.mode = mode;
   const camp = mode === 'camp';
@@ -743,10 +770,14 @@ function setMode(mode){
   els.labelHub.classList.toggle('active', !camp);
   els.labelCamp.classList.toggle('active', camp);
 
-  if(!camp) window.scrollTo({ top: 0 });
+  if(!camp){
+    window.scrollTo({ top: 0 });
+    clearTimeout(hideTimer);
+  } else {
+    showChrome();   // show briefly, then auto-hide
+  }
 }
 
-/** Log into a camp (embeds it) and flip the switch to CAMP. */
 function openCamp(depot){
   const previous = state.current ? state.current.name : null;
 
@@ -765,17 +796,13 @@ function openCamp(depot){
   if(previous !== depot.name) toast('Logged in to ' + depot.name);
 }
 
-/** The switch: HUB → last camp, CAMP → hub. */
 function toggleMode(){
-  if(state.mode === 'hub'){
-    openCamp(state.current || PRIMARY);
-  } else {
-    setMode('hub');
-  }
+  if(state.mode === 'hub') openCamp(state.current || PRIMARY);
+  else setMode('hub');
 }
 
 /* ============================================================
-   5. BUILD THE HORIZONTAL BUTTON ROW
+   7. BUILD HUB CARDS
    ============================================================ */
 (function buildDepotButtons(){
   DEPOTS.forEach(depot => {
@@ -800,12 +827,10 @@ function toggleMode(){
       if(e.target.closest('.card-pop')) return;
       openCamp(depot);
     });
-
     card.querySelector('.card-pop').addEventListener('click', e => {
       e.stopPropagation();
       window.open(depotUrl(depot), '_blank', 'noopener');
     });
-
     card.addEventListener('keydown', e => {
       if(e.key === 'Enter' || e.key === ' '){
         e.preventDefault();
@@ -816,7 +841,6 @@ function toggleMode(){
     els.depotRow.appendChild(card);
   });
 
-  // placeholder for camps that will be added later
   const soon = document.createElement('div');
   soon.className = 'depot-card placeholder';
   soon.innerHTML = `
@@ -828,7 +852,7 @@ function toggleMode(){
 })();
 
 /* ============================================================
-   6. BUILD CAMP-SWITCHER PILLS (inside camp view)
+   8. BUILD CAMP PILLS
    ============================================================ */
 (function buildPills(){
   DEPOTS.forEach(depot => {
@@ -844,16 +868,14 @@ function toggleMode(){
 })();
 
 /* ============================================================
-   7. EVENT WIRING
+   9. EVENT WIRING
    ============================================================ */
-// floating switch
 els.modeToggle.addEventListener('click', toggleMode);
 els.labelHub.addEventListener('click', () => setMode('hub'));
 els.labelCamp.addEventListener('click', () => {
   if(state.mode === 'hub') openCamp(state.current || PRIMARY);
 });
 
-// camp top bar
 els.backBtn.addEventListener('click', () => setMode('hub'));
 els.frameReload.addEventListener('click', () => {
   if(state.current){
@@ -865,13 +887,11 @@ els.popOutBtn.addEventListener('click', () => {
   if(state.current) window.open(depotUrl(state.current), '_blank', 'noopener');
 });
 
-// iframe loaded → hide the veil
 els.campFrame.addEventListener('load', () => {
   clearTimeout(loadTimer);
   els.frameLoading.classList.add('done');
 });
 
-// toolbar
 els.refreshBtn.addEventListener('click', () => {
   if(state.current){
     loadFrame(state.current, true);
@@ -882,7 +902,7 @@ els.refreshBtn.addEventListener('click', () => {
 });
 els.reloadBtn.addEventListener('click', () => location.reload());
 
-// keyboard shortcuts
+/* keyboard */
 document.addEventListener('keydown', e => {
   if(e.ctrlKey || e.altKey || e.metaKey) return;
 
@@ -891,10 +911,22 @@ document.addEventListener('keydown', e => {
     return;
   }
 
+  /* H toggles the bars when in camp view */
+  if(state.mode === 'camp' && (e.key === 'h' || e.key === 'H')){
+    if(chromeVisible()) hideChrome();
+    else showChrome();
+    return;
+  }
+
   const n = parseInt(e.key, 10);
   if(!isNaN(n) && n >= 1 && n <= DEPOTS.length){
     openCamp(DEPOTS[n - 1]);
   }
+});
+
+/* start the hide timer once the page is loaded */
+window.addEventListener('load', () => {
+  if(state.mode === 'camp') scheduleHide();
 });
 </script>
 </body>
