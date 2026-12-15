@@ -17,7 +17,7 @@
     --amber-2:#ffd479;
     --green:#28c76f;
     --shadow:0 18px 40px rgba(0,0,0,.55);
-    --peek:8px;            /* how many px stay visible when hidden */
+    --peek:8px;
   }
 
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -246,7 +246,6 @@
   }
   #campView[hidden]{display:none !important;}
 
-  /* --- top bar (auto-hide) --- */
   .camp-bar{
     position:absolute;
     top:0; left:0; right:0;
@@ -269,7 +268,6 @@
     transform:translateY(calc(-100% + var(--peek)));
     opacity:.85;
   }
-  /* the "peek" grab handle that reveals the bar on hover */
   .camp-bar::after{
     content:"";
     position:absolute;
@@ -294,7 +292,6 @@
   .camp-bar.is-hidden:hover::after,
   .camp-bar.is-hidden:focus-within::after{opacity:0;}
 
-  /* a small hover strip that triggers the bar to show */
   .bar-hotzone{
     position:absolute;
     top:0; left:0; right:0;
@@ -359,7 +356,6 @@
     background:rgba(245,166,35,.08);
   }
 
-  /* a small "pinned" toggle to keep bars on screen */
   .pin-btn{
     font:inherit;font-size:.66rem;font-weight:800;letter-spacing:1.2px;
     padding:8px 11px;border-radius:9px;cursor:pointer;
@@ -374,7 +370,6 @@
     border-color:transparent;
   }
 
-  /* --- frame area fills ALL space, under the bars --- */
   .frame-wrap{
     position:absolute;
     inset:0;
@@ -431,7 +426,6 @@
     transform:translate(-50%, 0);
     opacity:1;
   }
-  /* bottom hover strip that re-shows the switch */
   .switch-hotzone{
     position:fixed;
     bottom:0; left:0; right:0;
@@ -481,7 +475,6 @@
     background:rgba(245,166,35,.1);
   }
 
-  /* a subtle indicator dot on the hidden switch to hint it exists */
   .mode-switch.is-hidden::before{
     content:"";
     position:absolute;
@@ -512,7 +505,6 @@
   }
   #toast.show{opacity:1;transform:translate(-50%,0);}
 
-  /* mobile tweaks */
   @media (max-width:640px){
     body{padding:26px 14px 60px;}
     .depot-card{flex:1 1 140px;min-width:140px;padding:20px 12px 16px;}
@@ -556,7 +548,6 @@
 
 <!-- ================= CAMP VIEW ================= -->
 <section id="campView" hidden aria-label="Camp view">
-  <!-- hot strip that re-reveals the top bar when hidden -->
   <div class="bar-hotzone" id="barHotzone"></div>
 
   <div class="camp-bar" id="campBar">
@@ -578,7 +569,6 @@
   </div>
 </section>
 
-<!-- hot strip that re-reveals the bottom switch when hidden -->
 <div class="switch-hotzone" id="switchHotzone"></div>
 
 <!-- ================= FLOATING HUB ⇄ CAMP SWITCH ================= -->
@@ -598,20 +588,22 @@
 <script>
 /* ============================================================
    1. DEPOT CONFIGURATION
+   ------------------------------------------------------------
+   YAMBIO now points to its own store URL.
    ============================================================ */
 const DEPOTS = [
-  { name:'TONGPING', url:'https://piwangs.github.io/gas-stores/', sub:'Main Depot', primary:true },
-  { name:'UNHOUSE',  url:'https://piwangs.github.io/UNHOUSE/',    sub:'Depot' },
-  { name:'MALAKAL',  url:'https://piwangs.github.io/MALAKAL/',    sub:'Depot' },
-  { name:'YAMBIO',   url:'https://piwangs.github.io/YAMBIO/',     sub:'Depot' },
-  { name:'WAU',      url:'https://piwangs.github.io/WAU/',        sub:'Depot' },
-  { name:'BENTIU',   url:'https://piwangs.github.io/BENTIU/',     sub:'Depot' }
+  { name:'TONGPING', url:'https://piwangs.github.io/gas-stores/',   sub:'Main Depot', primary:true },
+  { name:'UNHOUSE',  url:'https://piwangs.github.io/UNHOUSE/',      sub:'Depot' },
+  { name:'MALAKAL',  url:'https://piwangs.github.io/MALAKAL/',      sub:'Depot' },
+  { name:'YAMBIO',   url:'https://piwangs.github.io/yambio-store/', sub:'Depot' },
+  { name:'WAU',      url:'https://piwangs.github.io/WAU/',          sub:'Depot' },
+  { name:'BENTIU',   url:'https://piwangs.github.io/BENTIU/',       sub:'Depot' }
   /* ,{ name:'NEWCAMP', url:'https://piwangs.github.io/NEWCAMP/', sub:'Depot' } */
 ];
 
 const CACHE_BUST = true;
 const PRIMARY = DEPOTS.find(d => d.primary) || DEPOTS[0];
-const HIDE_DELAY = 2500;   // ms of inactivity before bars auto-hide
+const HIDE_DELAY = 2500;
 
 /* ============================================================
    2. DOM
@@ -710,18 +702,15 @@ function scheduleHide(){
   hideTimer = setTimeout(hideChrome, HIDE_DELAY);
 }
 
-/* activity detectors — any interaction resets the hide timer */
 ['mousemove','mousedown','keydown','touchstart','wheel','scroll'].forEach(evt => {
   window.addEventListener(evt, () => {
     if(state.mode === 'camp') showChrome();
   }, { passive:true });
 });
 
-/* hovering the top/bottom hot strips reveals the bars */
 els.barHotzone.addEventListener('mouseenter', showChrome);
 els.switchHotzone.addEventListener('mouseenter', showChrome);
 
-/* hovering the bars themselves keeps them open */
 [els.campBar, els.modeSwitch].forEach(el => {
   el.addEventListener('mouseenter', () => {
     clearTimeout(hideTimer);
@@ -730,7 +719,6 @@ els.switchHotzone.addEventListener('mouseenter', showChrome);
   el.addEventListener('mouseleave', scheduleHide);
 });
 
-/* pin button keeps bars on screen permanently */
 els.pinBtn.addEventListener('click', () => {
   state.pinned = !state.pinned;
   els.pinBtn.setAttribute('aria-pressed', String(state.pinned));
@@ -774,7 +762,7 @@ function setMode(mode){
     window.scrollTo({ top: 0 });
     clearTimeout(hideTimer);
   } else {
-    showChrome();   // show briefly, then auto-hide
+    showChrome();
   }
 }
 
@@ -902,7 +890,6 @@ els.refreshBtn.addEventListener('click', () => {
 });
 els.reloadBtn.addEventListener('click', () => location.reload());
 
-/* keyboard */
 document.addEventListener('keydown', e => {
   if(e.ctrlKey || e.altKey || e.metaKey) return;
 
@@ -911,7 +898,6 @@ document.addEventListener('keydown', e => {
     return;
   }
 
-  /* H toggles the bars when in camp view */
   if(state.mode === 'camp' && (e.key === 'h' || e.key === 'H')){
     if(chromeVisible()) hideChrome();
     else showChrome();
@@ -924,7 +910,6 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* start the hide timer once the page is loaded */
 window.addEventListener('load', () => {
   if(state.mode === 'camp') scheduleHide();
 });
