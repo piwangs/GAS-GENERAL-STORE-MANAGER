@@ -145,6 +145,29 @@
   }
   .depot-card.primary::before{opacity:1;}
 
+  /* SUB-DEPOT (UNHOUSE BAR) — slightly different accent to distinguish */
+  .depot-card.subdepot{
+    background:linear-gradient(180deg,#10202e 0%, #0c1822 100%);
+    border-color:rgba(40,199,111,.35);
+  }
+  .depot-card.subdepot::before{
+    background:linear-gradient(90deg,var(--green),#7fe3a8);
+    opacity:.7;
+  }
+  .depot-card.subdepot:hover{
+    border-color:rgba(40,199,111,.7);
+    box-shadow:0 22px 46px rgba(0,0,0,.6), 0 0 0 1px rgba(40,199,111,.3), 0 0 34px rgba(40,199,111,.22);
+  }
+  .depot-card.subdepot .card-icon{
+    background:rgba(40,199,111,.10);
+    border-color:rgba(40,199,111,.28);
+    color:var(--green);
+  }
+  .depot-card.subdepot .card-action{
+    background:linear-gradient(180deg,#7fe3a8,var(--green));
+    box-shadow:0 6px 16px rgba(40,199,111,.28);
+  }
+
   .card-icon{
     width:52px;height:52px;
     margin:0 auto 14px;
@@ -333,6 +356,16 @@
     border-color:transparent;
     box-shadow:0 4px 14px rgba(245,166,35,.3);
   }
+  .pill.subdepot{
+    border-color:rgba(40,199,111,.3);
+    color:var(--green);
+  }
+  .pill.subdepot:hover{color:#7fe3a8;border-color:rgba(40,199,111,.6);}
+  .pill.subdepot.active{
+    color:#061a0e;
+    background:linear-gradient(180deg,#7fe3a8,var(--green));
+    box-shadow:0 4px 14px rgba(40,199,111,.3);
+  }
 
   .icon-btn{
     width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
@@ -474,6 +507,11 @@
     color:var(--amber);border-color:rgba(245,166,35,.5);
     background:rgba(245,166,35,.1);
   }
+  .ms-camp.subdepot.lit{
+    color:var(--green);
+    border-color:rgba(40,199,111,.5);
+    background:rgba(40,199,111,.1);
+  }
 
   .mode-switch.is-hidden::before{
     content:"";
@@ -589,15 +627,17 @@
 /* ============================================================
    1. DEPOT CONFIGURATION
    ------------------------------------------------------------
-   YAMBIO now points to its own store URL.
+   Added UNHOUSE BAR as a sub-depot of UNHOUSE.
+   `parent` ties a sub-depot to its main camp.
    ============================================================ */
 const DEPOTS = [
-  { name:'TONGPING', url:'https://piwangs.github.io/gas-stores/',   sub:'Main Depot', primary:true },
-  { name:'UNHOUSE',  url:'https://piwangs.github.io/UNHOUSE/',      sub:'Depot' },
-  { name:'MALAKAL',  url:'https://piwangs.github.io/MALAKAL/',      sub:'Depot' },
-  { name:'YAMBIO',   url:'https://piwangs.github.io/yambio-store/', sub:'Depot' },
-  { name:'WAU',      url:'https://piwangs.github.io/WAU/',          sub:'Depot' },
-  { name:'BENTIU',   url:'https://piwangs.github.io/BENTIU/',       sub:'Depot' }
+  { name:'TONGPING',     url:'https://piwangs.github.io/gas-stores/',    sub:'Main Depot', primary:true },
+  { name:'UNHOUSE',      url:'https://piwangs.github.io/UNHOUSE/',       sub:'Depot' },
+  { name:'UNHOUSE BAR',  url:'https://piwangs.github.io/UNHOUSE-BAR/',   sub:'Bar', parent:'UNHOUSE' },
+  { name:'MALAKAL',      url:'https://piwangs.github.io/MALAKAL/',       sub:'Depot' },
+  { name:'YAMBIO',       url:'https://piwangs.github.io/yambio-store/',  sub:'Depot' },
+  { name:'WAU',          url:'https://piwangs.github.io/WAU/',           sub:'Depot' },
+  { name:'BENTIU',       url:'https://piwangs.github.io/BENTIU/',        sub:'Depot' }
   /* ,{ name:'NEWCAMP', url:'https://piwangs.github.io/NEWCAMP/', sub:'Depot' } */
 ];
 
@@ -644,11 +684,24 @@ const gasIcon = `
     <path d="M12 11h.01"/>
   </svg>`;
 
+const barIcon = `
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 20V9l8-5 8 5v11"/>
+    <path d="M4 14h16"/>
+    <path d="M9 20v-4h6v4"/>
+    <circle cx="8" cy="12" r="1"/>
+    <circle cx="12" cy="12" r="1"/>
+    <circle cx="16" cy="12" r="1"/>
+  </svg>`;
+
 const plusIcon = `
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
        stroke-linecap="round" aria-hidden="true">
     <path d="M12 5v14M5 12h14"/>
   </svg>`;
+
+function isSubDepot(depot){ return !!depot.parent; }
 
 function depotUrl(depot){
   if(!CACHE_BUST) return depot.url;
@@ -768,10 +821,13 @@ function setMode(mode){
 
 function openCamp(depot){
   const previous = state.current ? state.current.name : null;
+  const sub = isSubDepot(depot);
 
   state.current = depot;
-  els.campTitle.innerHTML = depot.name + ' <span>· ' + depot.sub + '</span>';
+  els.campTitle.innerHTML =
+    depot.name + ' <span>· ' + depot.sub + (sub ? ' (sub)' : '') + '</span>';
   els.msCamp.textContent = depot.name;
+  els.msCamp.classList.toggle('subdepot', sub);
   els.msCamp.classList.add('lit');
 
   [...els.campPills.children].forEach(btn =>
@@ -794,20 +850,24 @@ function toggleMode(){
    ============================================================ */
 (function buildDepotButtons(){
   DEPOTS.forEach(depot => {
+    const sub = isSubDepot(depot);
     const card = document.createElement('div');
-    card.className = 'depot-card' + (depot.primary ? ' primary' : '');
+    card.className = 'depot-card'
+      + (depot.primary ? ' primary' : '')
+      + (sub ? ' subdepot' : '');
     card.setAttribute('role', 'button');
     card.tabIndex = 0;
     card.setAttribute('aria-label', 'Log in to ' + depot.name);
-    card.setAttribute('title', 'Log in to ' + depot.name);
+    card.setAttribute('title', 'Log in to ' + depot.name
+      + (sub ? '  (sub-depot of ' + depot.parent + ')' : ''));
 
     card.innerHTML = `
       <button class="card-pop" type="button"
               title="Open ${depot.name} in a new tab"
               aria-label="Open ${depot.name} in a new tab">↗</button>
-      <div class="card-icon">${gasIcon}</div>
+      <div class="card-icon">${sub ? barIcon : gasIcon}</div>
       <div class="card-name">${depot.name}</div>
-      <div class="card-sub">${depot.sub || 'Depot'}</div>
+      <div class="card-sub">${depot.sub || 'Depot'}${sub ? ' · ' + depot.parent : ''}</div>
       <div class="card-action">LOGIN →</div>
     `;
 
@@ -844,12 +904,14 @@ function toggleMode(){
    ============================================================ */
 (function buildPills(){
   DEPOTS.forEach(depot => {
+    const sub = isSubDepot(depot);
     const pill = document.createElement('button');
     pill.type = 'button';
-    pill.className = 'pill';
+    pill.className = 'pill' + (sub ? ' subdepot' : '');
     pill.dataset.name = depot.name;
     pill.textContent = depot.name;
-    pill.title = 'Switch to ' + depot.name;
+    pill.title = 'Switch to ' + depot.name
+      + (sub ? '  (sub-depot of ' + depot.parent + ')' : '');
     pill.addEventListener('click', () => openCamp(depot));
     els.campPills.appendChild(pill);
   });
